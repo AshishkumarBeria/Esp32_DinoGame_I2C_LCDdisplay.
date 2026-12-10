@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "author": "Ashish Kumar Beria",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 86.4, "left": 148.84, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -80,
+      "left": -224.8,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 131,
+      "left": -134.4,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -112.8,
+      "left": 309,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "bz1:1", "esp:GND.2", "green", [ "v0", "h-38.4", "v105.6", "h-28.8", "v38.4" ] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h-28.8", "v-57.6", "h499.2", "v9.6" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-38.4", "v355.3", "h412.8" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-19.2", "v96.2", "h508.8", "v96" ] ],
+    [ "lcd1:SCL", "esp:22", "gold", [ "h-28.8", "v105.9", "h508.8", "v0", "h28.8", "v48" ] ],
+    [ "btn1:2.r", "esp:GND.1", "blue", [ "h192.2", "v67.4" ] ],
+    [ "btn1:1.r", "esp:4", "red", [ "v-9.6", "h19.4", "v249.6", "h326.4", "v-153.6" ] ],
+    [ "bz1:2", "esp:25", "green", [ "v470.4", "h-250", "v-249.6" ] ]
+  ],
+  "dependencies": {}
+}
